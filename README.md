@@ -1,18 +1,28 @@
 # Vee · Mochi edition
 
-Mochi is your floating Mac companion. Double-click to bring up your shortcuts. Click one to launch it. Your ring starts with ChatGPT, Claude, Cursor, Gemini, Perplexity and VS Code.
+<img src="src/mochi.png" alt="Mochi, the Vee companion" width="160">
 
-## First launch
+Vee is a floating macOS companion and shortcut launcher. Double-click Mochi to open a ring of apps and websites, then click a shortcut to launch it.
 
-Requires macOS 13 or newer. For the current source, use [Node.js 24 with npm](https://nodejs.org/en/download) and an internet connection for the initial downloads. No API key or AI account is needed.
+## Overview
 
-1. Unzip the download. Keep the project folder together.
-2. For a Desktop installation, open the Vee folder in VS Code. Press **Shift + Command + B** to run **Vee — Build from source and launch on Desktop**. Alternatively, run `bash setup.sh --source` in the project folder. This installs the locked project dependencies, runs the tests, packages the app, signs and verifies it locally, then copies it to your Desktop and opens it.
-3. Mochi should appear toward the bottom right of your screen. Right-click for Settings, Reset position or Quit. You can reopen Vee from your Desktop.
+**A little movement.** Mochi gently bobs and waves, pauses while dragged, and respects macOS Reduce Motion.
 
-Setup stops if Vee.app already exists on your Desktop. It also opens the source folder in VS Code if available. This personal build uses an ad hoc signature and has no Apple Developer ID signature or notarization.
+**Quick access.** The ring starts with ChatGPT, Claude, Cursor, Gemini, Perplexity and VS Code. Add, reorder or replace shortcuts in Settings.
 
-**The offline archives contain the original release.** Running `bash setup.sh` without `--source` uses the matching archive when present and skips source changes.
+**Make it yours.** Drag Mochi around the screen and adjust the appearance, sizes, colors, always-on-top behavior and optional login launch.
+
+## Get started
+
+Requirements: macOS 13 or newer, Node.js 24 with npm, and an internet connection for initial dependency and Electron downloads. Vee does not require an AI account or API key.
+
+Get the source by cloning this repository or downloading and unzipping it. Keep the project folder together.
+
+To build from source and install a copy on your Desktop, run `bash setup.sh --source` in the project folder. The script installs the locked dependencies, runs tests, packages and locally signs the app, then copies it to the Desktop and opens it. It stops if `Vee.app` already exists on the Desktop.
+
+This personal build uses an ad hoc signature, not an Apple Developer ID signature or notarization. Generated builds and offline archives are not included in this repository.
+
+Mochi appears near the bottom-right of the screen. Right-click for Settings, Reset position or Quit; reopen Vee from the Desktop.
 
 ## Customize
 
