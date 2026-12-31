@@ -1,0 +1,29 @@
+{
+  "name": "vee-launcher",
+  "productName": "Vee",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A little floating shortcut ring for macOS",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "start": "npm run build && env -u ELECTRON_RUN_AS_NODE electron .",
+    "test": "node --test tests/*.test.cjs",
+    "package": "npm run build && node package.mjs",
+    "smoke": "npm run build && env -u ELECTRON_RUN_AS_NODE electron tests/smoke.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "19.1.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "electron": "45.8.3",
+    "lucide-react": "0.552.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "simple-icons": "15.22.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

@@ -1,0 +1,424 @@
+@import 'tailwindcss';
+@source "./main.tsx";
+:root {
+  font:
+    14px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  user-select: none;
+}
+body {
+  overflow: hidden;
+  background: transparent;
+}
+button {
+  cursor: pointer;
+  transition:
+    background 0.16s,
+    transform 0.16s,
+    color 0.16s;
+}
+button:disabled {
+  opacity: 0.27;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #c68355;
+  outline-offset: 1px;
+}
+.cream {
+  --bg: #faf6ef;
+  --tile: #fffdf9;
+  --ink: #43352f;
+  --muted: #796963;
+  --accent: #85513b;
+  --glow: #eed3b6;
+}
+.lilac {
+  --bg: #f5f1fd;
+  --tile: #fdfcff;
+  --ink: #392e4a;
+  --muted: #736583;
+  --accent: #715799;
+  --glow: #d2b7f2;
+}
+.rose {
+  --bg: #fff2f2;
+  --tile: #fffcfc;
+  --ink: #4e2d37;
+  --muted: #895e6d;
+  --accent: #9e4661;
+  --glow: #ffb5bf;
+}
+.night {
+  --bg: #242637;
+  --tile: #37394b;
+  --ink: #fff;
+  --muted: #c1bfd4;
+  --accent: #7862b0;
+  --glow: #8385e7;
+  color-scheme: dark;
+}
+.stage,
+.center,
+.item,
+.orbit {
+  display: grid;
+  place-items: center;
+}
+.stage {
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  isolation: isolate;
+}
+.center,
+.item,
+.orbit {
+  position: absolute;
+}
+.center {
+  z-index: 2;
+}
+.avatar {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 100%;
+  filter: drop-shadow(0 3px 3px #33212f45);
+}
+.avatar:hover {
+  transform: translateY(-1px) rotate(-4deg);
+}
+.avatar:active {
+  cursor: grabbing;
+  transform: scale(0.97);
+}
+.mochi-pose,
+.orbit,
+.bubble {
+  pointer-events: none;
+}
+.mochi-pose {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  transform-origin: 50% 88%;
+}
+.mochi-pose img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Split the supplied pose along the shoulder. The hand swings behind the
+   foreground silhouette, so the head and torso keep their original edges. */
+.waving .mochi-body {
+  z-index: 1;
+  clip-path: polygon(
+    0 0, 100% 0, 100% 20%, 72% 20%, 71% 29%, 67.6% 32.1%,
+    71% 35.8%, 75% 41.2%, 78.8% 48%, 100% 49%, 100% 100%, 0 100%
+  );
+}
+.waving .mochi-arm {
+  clip-path: polygon(
+    71% 28%, 76% 24.8%, 80% 24%, 86% 24%, 89% 30%, 89% 39%,
+    81% 47%, 78.7% 47.7%, 77% 46.4%, 74% 43%, 63% 38%, 67.6% 32.2%
+  );
+  transform-origin: 72% 40%;
+  animation: mochi-wave 4.4s ease-in-out;
+}
+.waving {
+  animation: mochi-bob 4.4s ease-in-out;
+}
+.avatar .waving,
+.avatar .mochi-arm {
+  animation-iteration-count: infinite;
+}
+.avatar:active .waving,
+.avatar:active .mochi-arm {
+  animation-play-state: paused;
+}
+@keyframes mochi-bob {
+  0%, 50%, 100% { transform: none; }
+  23% { transform: translateY(-3.5%) rotate(-3deg); }
+  75% { transform: translateY(-2%) rotate(1.5deg); }
+}
+@keyframes mochi-wave {
+  0%, 42%, 100% { transform: none; }
+  6%, 18%, 30% { transform: rotate(-22deg); }
+  12%, 24%, 36% { transform: rotate(36deg); }
+}
+.mochi-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  min-height: 112px;
+  background: color-mix(in srgb, var(--glow) 45%, var(--bg));
+  border-radius: 16px;
+}
+.orbit {
+  border-radius: 50%;
+  border: 1.5px solid #ffffffa8;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--glow) 70%, transparent),
+    color-mix(in srgb, var(--bg) 62%, transparent)
+  );
+  box-shadow:
+    0 5px 22px #33203022,
+    inset 0 0 22px #ffffff65;
+  animation: appear 0.18s ease-out;
+}
+.item {
+  z-index: 1;
+  border-radius: 50%;
+  animation: appear 0.24s cubic-bezier(0.22, 0.9, 0.4, 1.32) backwards;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    scale: 0.65;
+    translate: 0 0;
+  }
+}
+.bubble,
+.gear,
+.mini {
+  display: grid;
+  place-items: center;
+  background: #fffcf8;
+  color: #514239;
+  overflow: hidden;
+}
+.bubble,
+.gear {
+  border: 1.5px solid #fffc;
+  box-shadow:
+    0 4px 14px #25152a30,
+    0 1px 3px #20162118;
+  border-radius: 50%;
+  transition:
+    transform 0.16s,
+    box-shadow 0.16s;
+}
+.bubble {
+  background: linear-gradient(
+    145deg,
+    #fff,
+    color-mix(in srgb, var(--glow) 25%, white)
+  );
+}
+.bubble svg,
+.mini svg {
+  width: 54%;
+  height: 54%;
+}
+.bubble img,
+.mini img {
+  width: 75%;
+}
+.gear {
+  position: absolute;
+  bottom: 1px;
+  right: 0;
+  height: 28px;
+  width: 28px;
+  background: var(--tile);
+  color: var(--ink);
+}
+.item:hover .bubble,
+.gear:hover {
+  transform: translateY(-2px) scale(1.08);
+  box-shadow:
+    0 5px 18px #25152a46,
+    0 0 0 2px var(--glow);
+}
+.caption {
+  position: absolute;
+  cursor: pointer;
+  top: calc(100% + 4px);
+  padding: 2px 7px;
+  max-width: 94px;
+  font-size: 11px;
+  font-weight: 550;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  background: var(--tile);
+  color: var(--ink);
+  box-shadow: 0 2px 7px #2416202b;
+  border-radius: 10px;
+}
+.panel {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 18px 20px 0;
+  font-weight: 540;
+}
+h1 {
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+p,
+small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+header {
+  padding-bottom: 16px;
+}
+nav {
+  display: flex;
+  background: #87748319;
+  border-radius: 12px;
+  padding: 3px;
+  gap: 3px;
+}
+nav button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  border-radius: 9px;
+  padding: 6px 3px;
+  font-size: 13px;
+}
+nav button[aria-pressed='true'] {
+  background: var(--tile);
+  box-shadow: 0 1px 4px #22112417;
+}
+section {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 3px 8px;
+  margin: 0 -3px;
+}
+h2 {
+  font-size: 13px;
+  font-weight: 600;
+}
+h2 + nav,
+h2 + div {
+  margin-top: 7px;
+}
+.rows {
+  background: var(--tile);
+  border-radius: 17px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  gap: 3px;
+}
+.row + .row {
+  border-top: 1px solid #87748322;
+}
+.mini {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px #88726520;
+}
+.mini[aria-pressed='true'] {
+  outline: 2px solid var(--accent);
+}
+.row > button[title] {
+  padding: 6px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.row > button[title] svg {
+  width: 16px;
+  height: 16px;
+}
+.row > button[title]:enabled:hover,
+nav button:hover {
+  background: #8774831c;
+  color: var(--ink);
+}
+.primary,
+.secondary {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.primary {
+  background: var(--accent);
+  color: white;
+}
+.secondary {
+  background: var(--tile);
+  box-shadow: inset 0 0 0 1px #8774832c;
+}
+.primary:hover,
+.secondary:hover {
+  filter: brightness(0.96);
+}
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #8774832c;
+  padding: 13px 0 16px;
+}
+input:not([type='checkbox']) {
+  display: block;
+  width: 100%;
+  border: 1px solid #87748330;
+  padding: 10px 12px;
+  margin-top: 7px;
+  border-radius: 12px;
+  background: var(--tile);
+  user-select: text;
+  font-weight: 400;
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+input[type='checkbox'] {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+}
+[role='alert'] {
+  padding: 8px;
+  color: var(--ink);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-wave,
+  .mochi-arm {
+    display: none;
+  }
+  .waving .mochi-body {
+    clip-path: none;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
